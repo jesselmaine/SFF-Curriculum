@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workforce Development Curriculum — SpringForward Farms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep: #1a3a2a;
+      --green-mid: #2d6a4f;
+      --green-light: #52b788;
+      --orange: #f4831f;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --text-muted: #888;
+      --border: rgba(0,0,0,0.1);
+      --border-hover: rgba(0,0,0,0.2);
+      --bg-page: #f4f6f4;
+      --bg-card: #ffffff;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* HERO */
+    .hero {
+      background: var(--green-deep);
+      color: white;
+      padding: 3.5rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      opacity: 0.4;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 35%;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: var(--green-light);
+      opacity: 0.15;
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244,131,31,0.18);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .hero-meta-item i { color: var(--green-light); font-size: 15px; }
+
+    /* LAYOUT */
+    .page-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* CATEGORY BLOCKS */
+    .category {
+      margin-bottom: 2.5rem;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .category-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .cat-green  { background: #d4eddf; color: #1e5c38; }
+    .cat-teal   { background: #cceee3; color: #146b50; }
+    .cat-orange { background: #fde8cc; color: #b05c08; }
+    .cat-slate  { background: #dce5f0; color: #2e4d6e; }
+
+    .category-header-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .category-header-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* DOC GRID */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 580px) {
+      .doc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* DOC CARD */
+    .doc-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+
+    .doc-card.has-link:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transform: translateY(-1px);
+    }
+
+    .doc-card.no-link {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .doc-card:hover .doc-arrow { opacity: 1; }
+
+    .doc-icon {
+      width: 40px; height: 40px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .icon-green  { background: #e8f5ee; color: #2d6a4f; }
+    .icon-orange { background: #fff3e0; color: #c96b0a; }
+    .icon-teal   { background: #e0f4ef; color: #1f8560; }
+    .icon-slate  { background: #eef2f7; color: #4a6080; }
+    .icon-amber  { background: #fef9e7; color: #a07420; }
+    .icon-rose   { background: #fce8ec; color: #b03040; }
+    .icon-purple { background: #f0ecfa; color: #5a3e8a; }
+
+    .doc-info { flex: 1; min-width: 0; }
+
+    .doc-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .doc-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .doc-arrow {
+      color: var(--text-muted);
+      font-size: 14px;
+      opacity: 0.3;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+
+    .doc-status {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .status-ready   { background: #e8f5ee; color: #1a5e35; }
+    .status-coming  { background: #eef2f7; color: #3a5070; }
+
+    /* FOOTER */
+    .page-footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .page-footer strong { color: var(--text-secondary); }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.9rem; }
+      .hero { padding: 2.5rem 1.25rem 2rem; }
+      .page-content { padding: 1.5rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <i class="ti ti-plant-2"></i> SpringForward Farms
+      </div>
+      <h1>Workforce <span>Development</span><br>Curriculum</h1>
+      <p>All training materials, guides, and resources for the SpringForward Farms workforce development program — in one place.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><i class="ti ti-clock"></i> 100 training hours</div>
+        <div class="hero-meta-item"><i class="ti ti-users"></i> Cohorts of 5–8</div>
+        <div class="hero-meta-item"><i class="ti ti-calendar"></i> Starting Sept 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- ── FACILITATOR DOCUMENTS ── -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon cat-green"><i class="ti ti-school"></i></div>
+        <div class="category-header-text">
+          <h2>Facilitator (Trainer) Documents</h2>
+          <p>Materials for the trainer and production manager</p>
+        </div>
+      </div>
+      <div class="doc-grid">
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1X-vGuXgiX30MSt6FtTOlsq1hootZMFTG/edit?usp=drive_link&ouid=109383010421938923743&rtpof=true&sd=true" target="_blank">
+          <div class="doc-icon icon-green"><i class="ti ti-notebook"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Facilitator's Guide</div>
+            <div class="doc-desc">Complete instructor guide for all modules</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://drive.google.com/file/d/1b_y8ZFnV6XVg0_x2kzotXw4s421JsjW-/view?usp=drive_link" target="_blank">
+          <div class="doc-icon icon-amber"><i class="ti ti-clipboard-check"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Training Observation / Evaluation Form</div>
+            <div class="doc-desc">Observe and assess trainee performance</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1X-vGuXgiX30MSt6FtTOlsq1hootZMFTG/edit#bookmark=id.2jxojhjkcqez" target="_blank">
+          <div class="doc-icon icon-teal"><i class="ti ti-rosette-discount-check"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Quality Assessment Checklist</div>
+            <div class="doc-desc">Standards and quality benchmarks for sign-off</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://drive.google.com/drive/folders/175a7arKY6SiqChqy3uO-QKGTCm-79E-i?usp=drive_link" target="_blank">
+          <div class="doc-icon icon-slate"><i class="ti ti-layout-board"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Work Station Visual Aids</div>
+            <div class="doc-desc">Printable reference visuals for each station</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/presentation/d/10sYyKSSTwkCedBmrwsGlAJx7rNi7ta_lTsAY3BZbRUE/edit?usp=sharing" target="_blank">
+          <div class="doc-icon icon-teal"><i class="ti ti-presentation"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Phase 1 Slide Deck</div>
+            <div class="doc-desc">Presentation slides for Phase 1 modules</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://drive.google.com/drive/folders/1v8_BHUZHfF3b4XsMAPlMf6xwHmo5nU5r?usp=sharing" target="_blank">
+          <div class="doc-icon icon-amber"><i class="ti ti-table"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Extended Learning: Fact Sheets</div>
+            <div class="doc-desc">Supplemental fact sheets for extended learning</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ── PARTICIPANT DOCUMENTS ── -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon cat-teal"><i class="ti ti-user-check"></i></div>
+        <div class="category-header-text">
+          <h2>Participant (Trainee) Documents</h2>
+          <p>Resources for trainees to use during and after the program</p>
+        </div>
+      </div>
+      <div class="doc-grid">
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1IgbdeHxt525cthVg4491xyOMCcJ_RAfs/edit?usp=drive_link&ouid=109383010421938923743&rtpof=true&sd=true" target="_blank">
+          <div class="doc-icon icon-orange"><i class="ti ti-address-book"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Participant Handbook</div>
+            <div class="doc-desc">Main trainee reference guide and course overview</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1eq6j4y1J_zWXaFOwohb_XhW4C8sye3fhCXMqTZ1zxBk/edit?usp=drive_link" target="_blank">
+          <div class="doc-icon icon-green"><i class="ti ti-list-details"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Syllabus</div>
+            <div class="doc-desc">Course schedule, topics, and learning objectives</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1X-vGuXgiX30MSt6FtTOlsq1hootZMFTG/edit#bookmark=id.wtnj2xyhatwk" target="_blank">
+          <div class="doc-icon icon-teal"><i class="ti ti-checklist"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Individual Learning Outcome Checklist</div>
+            <div class="doc-desc">Trainee skill tracker and competency sign-off</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1X-vGuXgiX30MSt6FtTOlsq1hootZMFTG/edit#bookmark=id.gs69pi1z83sj" target="_blank">
+          <div class="doc-icon icon-green"><i class="ti ti-plant"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">SFF Crop Roster &amp; Quick Reference</div>
+            <div class="doc-desc">Crop varieties, specs, and at-a-glance data</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1X-vGuXgiX30MSt6FtTOlsq1hootZMFTG/edit#bookmark=id.5brllzcszjqg" target="_blank">
+          <div class="doc-icon icon-slate"><i class="ti ti-vocabulary"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Common Language Glossary</div>
+            <div class="doc-desc">Key terms and shared definitions for the program</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://drive.google.com/file/d/1pVo_R7Nvq5lu5s7IhvNxsO5hLEf10uCV/view?usp=sharing" target="_blank">
+          <div class="doc-icon icon-amber"><i class="ti ti-award"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Example Certificate of Completion</div>
+            <div class="doc-desc">Sample certificate awarded upon program completion</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ── EVERY EMPLOYEE DOCUMENTS ── -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon cat-orange"><i class="ti ti-heart-handshake"></i></div>
+        <div class="category-header-text">
+          <h2>EVERY Employee Documents</h2>
+          <p>Economic Security · Participatory Culture · Well-Being · Person Centered</p>
+        </div>
+      </div>
+      <div class="doc-grid">
+
+        <a class="doc-card has-link" href="https://drive.google.com/file/d/18co8iTR8Xp7e9Rz46Br1TCIYJeINu8W3/view?usp=drive_link" target="_blank">
+          <div class="doc-icon icon-orange"><i class="ti ti-star"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">EVERY Employee Foundational Guide</div>
+            <div class="doc-desc">The four pillars of the SpringForward employee model</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://docs.google.com/document/d/1UmWynePtJAepUjAmeWJ4-LMM4xHuCof-/edit?usp=drive_link&ouid=109383010421938923743&rtpof=true&sd=true" target="_blank">
+          <div class="doc-icon icon-rose"><i class="ti ti-books"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">EVERY Employee Training Modules</div>
+            <div class="doc-desc">Structured learning modules for the framework</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ── FACILITY DOCUMENTS ── -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon cat-slate"><i class="ti ti-building-warehouse"></i></div>
+        <div class="category-header-text">
+          <h2>Facility Documents</h2>
+          <p>SOPs, policies, safety, and emergency procedures</p>
+        </div>
+      </div>
+      <div class="doc-grid">
+
+        <a class="doc-card has-link" href="https://drive.google.com/drive/folders/1bta10PpoIvyQMdFpmGny99vzH8qcbD79?usp=drive_link" target="_blank">
+          <div class="doc-icon icon-teal"><i class="ti ti-file-description"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Standard Operating Procedures</div>
+            <div class="doc-desc">Full SOP library for all facility operations</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://drive.google.com/drive/folders/1EnLWDUt0Ra1gf6763YsTFRIyt_vHsmrZ?usp=sharing" target="_blank">
+          <div class="doc-icon icon-slate"><i class="ti ti-file-certificate"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Policies</div>
+            <div class="doc-desc">Facility and workplace policies</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card no-link" href="#">
+          <div class="doc-icon icon-rose"><i class="ti ti-alert-triangle"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Emergency Procedures</div>
+            <div class="doc-desc">Emergency protocols — print and laminate</div>
+          </div>
+          <span class="doc-status status-coming">Coming soon</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+        <a class="doc-card has-link" href="https://drive.google.com/drive/folders/1hULdxYf-WS7QVp_y05M1IUdQzjxfS-8B?usp=sharing" target="_blank">
+          <div class="doc-icon icon-green"><i class="ti ti-shield-check"></i></div>
+          <div class="doc-info">
+            <div class="doc-title">Food Safety Plan</div>
+            <div class="doc-desc">Food safety protocols and compliance documentation</div>
+          </div>
+          <span class="doc-status status-ready">Ready</span>
+          <i class="ti ti-arrow-right doc-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <strong>SpringForward Farms</strong> × INTAG Systems &nbsp;·&nbsp; Curriculum Development 2026 &nbsp;·&nbsp; Workforce Development Program
+    </div>
+
+  </main>
+
+</body>
+</html>
